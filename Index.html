@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Wishlist: Birthday & New Year</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@600;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f1e6;--ink:#153a2b;--muted:#5f6f63;--card:#fffdf8;--line:#e4d9c0;--ac:#b3261e;--soft:#fbe0d8;--snow:rgba(179,38,30,.08);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f2a20;--ink:#f5ecd7;--muted:#b5c4b4;--card:#17382b;--line:#2f5a47;--ac:#ff7a6b;--soft:#5a2a28;--snow:rgba(255,255,255,.08)}}
+:root[data-theme="dark"]{--bg:#0f2a20;--ink:#f5ecd7;--muted:#b5c4b4;--card:#17382b;--line:#2f5a47;--ac:#ff7a6b;--soft:#5a2a28;--snow:rgba(255,255,255,.08)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg) radial-gradient(circle,var(--snow) 2px,transparent 2.5px) 0 0/44px 44px;color:var(--ink);font:400 16px/1.55 Onest,system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:40px 20px 64px}
+h1{font:800 clamp(28px,8vw,44px)/1.1 Unbounded,system-ui,sans-serif;margin:0 0 12px;letter-spacing:-.02em}
+.lead{color:var(--muted);margin:0 0 40px}
+h2{font:600 20px/1.2 Unbounded,system-ui,sans-serif;margin:0 0 16px;display:flex;align-items:center;gap:10px}
+h2 i{width:14px;height:14px;border-radius:50%;background:var(--ac);flex:none}
+section{margin-bottom:40px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.top{display:flex;gap:14px;align-items:flex-start}
+.top b{font-weight:600;display:block}
+.top span{color:var(--muted);font-size:14px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ic{width:44px;height:44px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+li:nth-child(odd) .ic{transform:rotate(-5deg)}
+li:nth-child(even) .ic{transform:rotate(5deg)}
+.confetti{font-size:28px;letter-spacing:.3em;margin-bottom:12px}
+.garland{height:18px;margin:0 0 18px;background:radial-gradient(circle at 12px 9px,#c0392b 0 5px,transparent 6px) 0 0/72px 18px,radial-gradient(circle at 36px 9px,#e0a82e 0 5px,transparent 6px) 0 0/72px 18px,radial-gradient(circle at 60px 9px,#2e8b57 0 5px,transparent 6px) 0 0/72px 18px;animation:tw 2.4s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.5}to{opacity:1}}
+section{margin-bottom:12px}
+h2{cursor:pointer;user-select:none;margin:0 0 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+h2::after{content:"▾";color:var(--ac);margin-left:4px}
+.closed h2{margin-bottom:0}
+.closed h2::after{content:"▸"}
+.closed ul,.closed .note{display:none}
+.cnt{margin-left:auto;background:var(--soft);color:var(--ac);font:600 13px Onest,sans-serif;border-radius:999px;padding:2px 10px}
+.pill{display:inline-block;background:var(--soft);color:var(--ac);font-weight:600;font-size:14px;border-radius:999px;padding:5px 14px;margin:0 8px 8px 0}
+.dice{font:inherit;font-size:14px;font-weight:600;cursor:pointer;border:1.5px solid var(--ac);background:var(--ac);color:var(--card);border-radius:999px;padding:6px 16px;margin:0 0 8px}
+li{transition:transform .2s,box-shadow .2s}
+li:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.1)}
+li.pick{animation:pick 1.6s ease 1}
+@keyframes pick{0%,100%{box-shadow:0 0 0 0 var(--ac)}30%{box-shadow:0 0 0 6px var(--ac)}}
+.flake{position:fixed;top:-24px;color:#9fc3d6;pointer-events:none;z-index:5;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.flake{display:none}.garland,li.pick{animation:none}li{transition:none}li:hover{transform:none}.confetti span{animation:none}}
+.hand{font:600 30px/1.1 Caveat,cursive;color:var(--ac);margin:-2px 0 12px;transform:rotate(-2deg);transform-origin:left}
+.confetti span{display:inline-block;animation:bob 3s ease-in-out infinite alternate}
+.confetti span:nth-child(2n){animation-delay:-1s}
+.confetti span:nth-child(3n){animation-delay:-2s}
+@keyframes bob{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-6px) rotate(6deg)}}
+li{border:1.5px dashed var(--line);border-radius:20px;box-shadow:0 3px 0 var(--line)}
+li:hover{box-shadow:0 5px 0 var(--line)}
+h2{border-radius:20px;box-shadow:0 3px 0 var(--line)}
+.ic{border-radius:50%}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+.top b,.top span{overflow-wrap:anywhere}
+a{display:inline-flex;align-items:center;min-height:36px;padding:4px 14px}
+button{min-height:40px}
+.dice{min-height:44px}
+h2{min-height:52px}
+@media (hover:none){li:hover{transform:none;box-shadow:0 3px 0 var(--line)}}
+@media (max-width:420px){main{padding:28px 14px 56px}li{padding:12px}.top{gap:10px}.ic{width:40px;height:40px;font-size:22px}.confetti{font-size:24px}.hand{font-size:26px}h2{font-size:18px;padding:12px 14px}}
+.note{color:var(--muted);font-size:14px;margin:-6px 0 14px}
+a{color:var(--ink);font-size:14px;font-weight:500;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+a:hover{border-color:var(--ac)}
+button{font:inherit;font-size:14px;font-weight:500;cursor:pointer;border:1.5px solid var(--ac);color:var(--ac);background:transparent;border-radius:999px;padding:6px 14px;margin-left:auto;flex:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+li.taken{opacity:.55}
+li.taken .top b{text-decoration:line-through}
+li.taken button{background:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<div class="garland" aria-hidden="true"></div>
+<div class="confetti" aria-hidden="true"><span>🎂</span><span>🎄</span><span>❄️</span><span>🎁</span><span>🥂</span><span>🧸</span><span>☕</span></div>
+<h1>My Wishlist: Birthday & New Year</h1>
+<p class="hand">cozy winter wishes ☕✨</p>
+<p class="lead">Если решите что-то подарить, нажмите «Беру», чтобы не было повторов. Где несколько ссылок через «на выбор», подойдёт любой вариант.</p>
+<div><span class="pill" id="cd"></span><button class="dice" type="button" id="dice">🎲 Подсказать подарок</button></div>
+<div id="root"></div>
+</main>
+<script>
+var U="https://uzum.uz/product/";
+var data=[
+["Leisure time",[
+["Палки для скандинавской ходьбы и бутылка для воды Outventure","вместе",[["Палки",U+"3382816?skuid=12569053"],["Бутылка 750 мл",U+"3395463?skuid=12631074"]]],
+["Набор для свечей, мыла и гипсового декора с отдушкой","Вместе. Запах: корица или ваниль",[["Набор",U+"2389959?skuid=8576438"],["Отдушка",U+"3055570?skuid=11224301"]]],
+["Пазлы WoodenPuzzles","",[["Ссылка","https://www.wildberries.uz/catalog/1713625033/detail.aspx?size=2801059415"]]],
+["Алмазная мозаика","на выбор",[["UNIDEA","https://www.wildberries.uz/catalog/917776864/detail.aspx?size=1387704879"],["АртеМания","https://www.wildberries.uz/catalog/936783090/detail.aspx?size=1411647140"]]]]],
+["Home & decor",[
+["Стильная пепельница","на выбор",[["Вариант 1",U+"3112459?skuid=13501145"],["Вариант 2",U+"2107951?skuid=10393284"]]],
+["Статуэтка","на выбор",[["Фемида",U+"3470980?skuid=12958279"],["Ястреб, Veronese Design",U+"1259533?skuid=3981181"],["Архангел",U+"1258466?skuid=3976308"]]],
+["Новогодний аромадиффузор","гардения, ваниль",[["Ссылка",U+"1280563?skuid=4078198"]]],
+["Новогодний придверный коврик","40×60 см",[["Ссылка",U+"3680457?skuid=13774385"]]],
+["Фигурки (Figurines)","",[["Ссылка","https://www.wildberries.uz/catalog/2356042477/detail.aspx?size=4194236562"]]],
+["Декоративные подушки Magic Craft","",[["Ссылка","https://www.wildberries.uz/catalog/1813606686/detail.aspx?size=3134917917"]]],
+["Сувенирные ложки","",[["Ссылка","https://www.wildberries.uz/catalog/1261241353/detail.aspx?size=1855271537"]]],
+["Декор","",[["Ссылка","https://www.wildberries.uz/catalog/1639256576/detail.aspx?size=2598323909"]]],
+["Органайзер «Голова дракона»","для ключей, украшений и мелочей",[["Ссылка",U+"3346910?skuid=12383474"]]]]],
+["Skincare",[
+["Бустер-гель крем Medicube с ПДРН и пептидами","300 мл, для микротокового аппарата",[["Ссылка",U+"2027653?skuid=7205517"]]],
+["Medicube: Zero Pore One Day Serum и Capsule Cream","вместе. Или любой другой продукт этого бренда по уходу",[["Сыворотка",U+"2137296?skuid=7656522"],["Крем",U+"2048150?skuid=7290259"]]],
+["Крем для рук The Act, серия XX","65 мл. Или любой другой продукт этого бренда по уходу",[["Ссылка",U+"1373796?skuid=4436195"]]],["Бомбочки для ванны","Miniso, любимые",[]]]],
+["Toys",[
+["Новогодняя плюшевая подушка","3 модели",[["Ссылка",U+"3576005?skuid=13404900"]]],
+["Кот Батон, плюшевая игрушка-подушка","",[["Ссылка",U+"2225991?skuid=7975784"]]],
+["Плюшевая игрушка «Миньоны»","25 см",[["Ссылка",U+"3164402?skuid=11645011"]]],
+["Фигурки Funko","",[["Ссылка","https://www.wildberries.uz/catalog/224967652/detail.aspx?size=356551189"]]],
+["Funko Toy","",[["Ссылка","https://www.wildberries.uz/catalog/1190875732/detail.aspx?size=1754045509"]]],
+["Трансформеры","",[["Ссылка","https://www.wildberries.uz/catalog/400767346/detail.aspx?size=578398236"]]],
+["Дракон Беззубик (Toothless)","",[["Ссылка","https://www.wildberries.uz/catalog/875180229/detail.aspx?size=1318922802"]]],
+["Дракон Беззубик, игрушка-антистресс","",[["Ссылка","https://www.wildberries.uz/catalog/481680509/detail.aspx?size=672704735"]]],
+["Фигурки АниМир","",[["Ссылка","https://www.wildberries.uz/catalog/2095124543/detail.aspx?size=3684257929"]]]]],
+["Books",[
+["Холли Блэк: «The Cruel Prince», «The Wicked King», «The Queen of Nothing»","",[["Ссылка",U+"1825181?skuid=6373065"]]],
+["«Цветы смерти», Ли Тонгон","",[["Ссылка",U+"1910904?skuid=6722376"]]],
+["«Круассаны… и парочка убийств», Энн Клэр","",[["Ссылка",U+"2021675?skuid=7170939"]]],
+["«Karmalogic», Алексей Ситников","",[["Ссылка",U+"2036412?skuid=7238969"]]],
+["Анна Джейн: «Наследница чёрного дракона» и «Тайна чёрного дракона»","комплект",[["Ссылка",U+"1641579?skuid=5507739"]]]],["Главное: психологические триллеры или дарк романс. Эти же книги можно посмотреть в магазине ","topar.uz в Instagram","https://www.instagram.com/topar.uz"]],
+["Accessories",[
+["Маска для сна «Ушастая Капибара»","",[["Ссылка","https://www.wildberries.uz/catalog/1308717746/detail.aspx?size=1934963171"]]],
+["Шарфы и кошелёк Mango","только от Mango, пример по ссылке. * Никакой «Канишки» (бренд)",[["Пример","https://shop.mango.com/uz/en/p/women/scarfs-and-foulards/neckscarves/printed-pleated-scarf/47041462/78/00"]]],
+["Декоративный брелок для ключей и сумки","дополнение к подарку по вашему желанию",[["Ссылка",U+"2656513?skuid=11040626"]]],
+["Брелок 3 в 1 в виде наушников","дополнение к подарку по вашему желанию, для сумки, телефона и ключей",[["Ссылка",U+"3005983?skuid=11041506"]]],
+["Подвижный брелок «скелет человека»","дополнение к подарку по вашему желанию",[["Ссылка",U+"3241314?skuid=12015552"]]],
+["Брелок «особый стиль и характер»","дополнение к подарку по вашему желанию",[["Ссылка",U+"1886659?skuid=6631856"]]]]],
+["Clothing",[
+["Носки Columbia Puppy Love Thermal Crew","2 пары, подарочная коробка",[["Ссылка",U+"3585399?skuid=13416562"]]],
+["Свитеры Lecotto","или любая новогодняя вещь",[["Ссылка","https://www.wildberries.uz/catalog/277508702/detail.aspx?size=427133815"]]]]]
+];
+var EM={"Leisure time":"🧭","Home & decor":"🏡","Skincare":"🧖","Toys":"🧸","Books":"📚","Accessories":"🎀","Clothing":"🧦"};
+var EMO=[[/шарф/i,"🧣"],[/маска для сна/i,"😴"],[/свитер/i,"🧥"],[/беззубик|toothless/i,"🐉"],[/ложк/i,"🥄"],[/мозаик/i,"💎"],[/трансформер/i,"🤖"],[/funko/i,"🦸"],[/фигурк/i,"🪆"],[/пазл/i,"🧩"],[/бомбочк/i,"🛁"],[/скелет/i,"💀"],[/наушник/i,"🎧"],[/брелок/i,"🔑"],[/палки/i,"🚶"],[/свеч/i,"🕯️"],[/нож/i,"🎣"],[/netflix/i,"🍿"],[/пепельниц/i,"🏺"],[/статуэтк/i,"🗿"],[/диффузор/i,"🌸"],[/коврик/i,"🎄"],[/бустер/i,"💧"],[/medicube/i,"🧴"],[/крем для рук/i,"🤲"],[/кот батон/i,"🐱"],[/миньон/i,"💛"],[/подушк/i,"🛋️"],[/органайзер/i,"🐉"],[/носки/i,"🧦"],[/холли|цветы|круассан|karmalogic|анна/i,"📚"]];
+function emo(t){for(var i=0;i<EMO.length;i++)if(EMO[i][0].test(t))return EMO[i][1];return "🎁"}
+var saved={};
+try{saved=JSON.parse(localStorage.getItem("wl2")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("wl2",JSON.stringify(saved))}catch(e){}}
+var root=document.getElementById("root");
+data.forEach(function(c,ci){
+var s=document.createElement("section"),h=document.createElement("h2"),ul=document.createElement("ul");
+h.textContent=(EM[c[0]]||"")+" "+c[0];var n=document.createElement("span");n.className="cnt";n.textContent=c[1].length;h.appendChild(n);h.tabIndex=0;h.setAttribute("role","button");h.setAttribute("aria-expanded","false");s.className="closed";function tg(){var cl=s.classList.toggle("closed");h.setAttribute("aria-expanded",String(!cl))}h.onclick=tg;h.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tg()}};
+c[1].forEach(function(it,ii){
+var id=ci+"-"+ii,li=document.createElement("li");
+li.innerHTML='<div class="top"><div class="ic"></div><div><b></b><span></span></div><button type="button"></button></div><div class="links"></div>';
+li.querySelector(".ic").textContent=emo(it[0]);li.querySelector("b").textContent=it[0];
+var sp=li.querySelector("span");
+if(it[1])sp.textContent=it[1];else sp.remove();
+var L=li.querySelector(".links");
+if(!it[2].length)L.remove();
+it[2].forEach(function(l){var a=document.createElement("a");a.textContent=l[0];a.href=l[1];a.target="_blank";a.rel="noopener";L.appendChild(a)});
+var btn=li.querySelector("button");
+function draw(){var t=!!saved[id];li.classList.toggle("taken",t);btn.textContent=t?"Забрано":"Беру";btn.setAttribute("aria-pressed",t)}
+btn.onclick=function(){saved[id]=!saved[id];save();draw()};
+draw();ul.appendChild(li)});
+s.appendChild(h);if(c[2]){var p=document.createElement("p");p.className="note";p.appendChild(document.createTextNode(c[2][0]));var a=document.createElement("a");a.textContent=c[2][1];a.href=c[2][2];a.target="_blank";a.rel="noopener";p.appendChild(a);s.appendChild(p)}s.appendChild(ul);root.appendChild(s)});
+(function(){var now=new Date(),ny=new Date(now.getFullYear()+1,0,1),d=Math.ceil((ny-now)/864e5),cd=document.getElementById("cd");
+if(d>0&&d<=60){cd.textContent="🎄 До Нового года: "+d+" дн."}else{cd.remove()}
+document.getElementById("dice").onclick=function(){var all=document.querySelectorAll("#root li:not(.taken)");if(!all.length)return;var li=all[Math.floor(Math.random()*all.length)];li.closest("section").classList.remove("closed");li.closest("section").querySelector("h2").setAttribute("aria-expanded","true");li.classList.remove("pick");void li.offsetWidth;li.classList.add("pick");li.scrollIntoView({behavior:"smooth",block:"center"})};
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){for(var i=0;i<22;i++){var f=document.createElement("span");f.className="flake";f.setAttribute("aria-hidden","true");f.textContent="❄";f.style.left=(Math.random()*100)+"vw";f.style.fontSize=(10+Math.random()*14)+"px";f.style.animationDuration=(9+Math.random()*10)+"s";f.style.animationDelay=(-Math.random()*15)+"s";document.body.appendChild(f)}}})();
+</script>
+</body>
+</html>
